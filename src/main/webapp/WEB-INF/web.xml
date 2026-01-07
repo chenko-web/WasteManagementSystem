@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>Waste Management System</display-name>
+
+    <!-- Welcome File -->
+    <welcome-file-list>
+        <welcome-file>jsp/index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Citizen Signup -->
+    <servlet>
+        <servlet-name>CitizenSignupController</servlet-name>
+        <servlet-class>controller.CitizenSignupController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CitizenSignupController</servlet-name>
+        <url-pattern>/citizen-signup</url-pattern>
+    </servlet-mapping>
+
+    <!-- Citizen Login -->
+    <servlet>
+        <servlet-name>CitizenLoginController</servlet-name>
+        <servlet-class>controller.CitizenLoginController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CitizenLoginController</servlet-name>
+        <url-pattern>/citizen-login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Citizen Dashboard -->
+    <servlet>
+        <servlet-name>CitizenDashboardController</servlet-name>
+        <servlet-class>controller.CitizenDashboardController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CitizenDashboardController</servlet-name>
+        <url-pattern>/citizen-dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- Citizen Logout -->
+    <servlet>
+        <servlet-name>CitizenLogoutController</servlet-name>
+        <servlet-class>controller.CitizenLogoutController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CitizenLogoutController</servlet-name>
+        <url-pattern>/citizen-logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- Submit Report -->
+    <servlet>
+        <servlet-name>SubmitReportController</servlet-name>
+        <servlet-class>controller.SubmitReportController</servlet-class>
+        <multipart-config>
+            <max-file-size>5242880</max-file-size>
+            <max-request-size>20971520</max-request-size>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SubmitReportController</servlet-name>
+        <url-pattern>/submit-report</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin Login -->
+    <servlet>
+        <servlet-name>AdminLoginController</servlet-name>
+        <servlet-class>controller.AdminLoginController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminLoginController</servlet-name>
+        <url-pattern>/admin-login</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin Dashboard -->
+    <servlet>
+        <servlet-name>AdminDashboardController</servlet-name>
+        <servlet-class>controller.AdminDashboardController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminDashboardController</servlet-name>
+        <url-pattern>/admin-dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- View Report Details -->
+    <servlet>
+        <servlet-name>ViewReportDetailsController</servlet-name>
+        <servlet-class>controller.ViewReportDetailsController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ViewReportDetailsController</servlet-name>
+        <url-pattern>/view-report-details</url-pattern>
+    </servlet-mapping>
+
+    <!-- Update Report Status -->
+    <servlet>
+        <servlet-name>UpdateReportStatusController</servlet-name>
+        <servlet-class>controller.UpdateReportStatusController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UpdateReportStatusController</servlet-name>
+        <url-pattern>/update-report-status</url-pattern>
+    </servlet-mapping>
+
+    <!-- Admin Logout -->
+    <servlet>
+        <servlet-name>AdminLogoutController</servlet-name>
+        <servlet-class>controller.AdminLogoutController</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminLogoutController</servlet-name>
+        <url-pattern>/admin-logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- Error Pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/jsp/error404.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/jsp/error500.jsp</location>
+    </error-page>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>
